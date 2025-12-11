@@ -1,0 +1,147 @@
+/* Login.css - plain CSS matching Register component style */
+
+:root{
+  --bg: #f7fafc;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --error: #e11d48;
+  --border: #e6e9ee;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; }
+
+.login-page{
+  min-height: 78vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: var(--bg);
+  padding: 36px 20px;
+}
+
+.login-card{
+  width: 820px;
+  max-width: 95%;
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 26px 30px;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.06);
+}
+
+/* Title */
+.login-title{
+  margin: 0 0 16px 0;
+  font-size: 28px;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+/* Notice */
+.notice{
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+.notice.error{
+  background: rgba(225,29,72,0.06);
+  color: var(--error);
+  border: 1px solid rgba(225,29,72,0.12);
+}
+
+/* Form layout: single row on wide screens (3 columns) */
+.login-form{
+  display: grid;
+  grid-template-columns: 1fr 1fr auto; /* input | password | button */
+  gap: 12px 12px;
+  align-items: center;
+  margin-top: 6px;
+}
+
+/* responsive: collapse to single column on small screens */
+@media (max-width: 880px){
+  .login-form{
+    grid-template-columns: 1fr;
+  }
+}
+
+/* fields */
+.field{ display:flex; flex-direction: column; gap: 6px; }
+.field input{
+  height: 40px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 15px;
+  outline: none;
+}
+.field input:focus{
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.06);
+  border-color: rgba(37,99,235,0.6);
+}
+
+/* password and toggle */
+.password-row{ display:flex; gap: 8px; align-items: center; }
+.password-row input{ flex: 1; }
+.show-toggle{
+  height: 38px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: white;
+  cursor: pointer;
+  font-size: 13px;
+}
+.show-toggle:hover{ background: #fbfdff; }
+
+/* submit - make narrow and aligned */
+.submit-btn{
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.submit-btn[disabled]{ opacity: 0.65; cursor: not-allowed; }
+
+/* spinner */
+.spinner{
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,0.25);
+  border-top-color: rgba(255,255,255,0.95);
+  border-radius: 50%;
+  display: inline-block;
+  animation: spin .9s linear infinite;
+}
+
+/* footer */
+.login-foot{
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.link-btn{
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+.link-btn:hover{ text-decoration: underline; }
+
+/* small helpers */
+.visually-hidden{ position: absolute !important; height: 1px; width: 1px; overflow: hidden; clip: rect(1px,1px,1px,1px); white-space:nowrap; }
+
+/* animations */
+@keyframes spin { to { transform: rotate(360deg); } }
